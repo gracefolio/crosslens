@@ -186,7 +186,7 @@ function drawStats() {
   const all = evs(), old = all.filter(e => e.background).length, job = all.filter(e => e.job).length, moved = all.filter(e => e.change === "후속").length, ask = all.filter(e => e.issues.length && !state(e).confirmed).length;
   const kinds = Object.keys(LANES).map(l => [LANES[l], new Set(all.flatMap(e => e.docs.filter(d => laneOf(d) === l).map(d => d.id))).size]).filter(([, n]) => n);
   const box = (n, name, more) => `<div><b>${n}</b><span>${name}<small>${more}</small></span></div>`;
-  $("stats").innerHTML = box(run.result.article_count + (run.result.job_docs?.[role] || 0), "수집 자료", run.meta.mock ? "가상 기사" : kinds.map(([t, n]) => `${t} ${n}`).join(" · ")) + "<i>→</i>" + box(all.length, "통합 이슈", old ? [`이번 주 ${all.length - old - job}`, job ? `직무 자료 ${job}` : "", `배경 자료 ${old}`].filter(Boolean).join(" · ") : "같은 사건은 하나로") + "<i>→</i>"
+  $("stats").innerHTML = box(run.result.article_count + (run.result.job_docs?.[role] || 0), "수집 자료", run.meta.mock ? "가상 기사" : kinds.map(([t, n]) => `${t} ${n}`).join(" · ")) + "<i>→</i>" + box(all.length, "통합 이슈", old ? [`기간 내 ${all.length - old - job}`, job ? `직무 자료 ${job}` : "", `배경 자료 ${old}`].filter(Boolean).join(" · ") : "같은 사건은 하나로") + "<i>→</i>"
     + box(chosen().length, "리포트 선택", moved ? `후속 ${moved}건 포함 여부 확인` : "목록에서 변경 가능") + (ask ? "<i></i>" + box(ask, "확인 필요", "원문 확인 후 사용") : "");
 }
 function draw() { drawStats(); drawJump(); drawInsight(); drawFilters(); drawList(); drawDetail(); drawMaker(); }
@@ -221,7 +221,7 @@ function drawInsight() {
   const second = !own ? sec(2, "직무 이슈", "직무별 인사이트 · 업계 소식 · 제도 변화") + `<div class="empty"><span>직무 선택 시 트렌드별 인사이트과 직무 이슈를 제공합니다.</span><button class="ghost" id="addRole">직무 선택</button></div>`
     : sec(2, `${esc(role)} 이슈`, "업계 소식 · 제도 변화 · 최근 30일") + (wait ? `<p class="hint dots">직무 이슈 검색 중 · 30~40초</p><div class="points"><div class="point glass wait"></div><div class="point glass wait"></div><div class="point glass wait"></div></div>` : !run.result.brief ? ""
     : picks.length ? `<div class="points">${picks.map(([p, e], i) => `<div class="point glass pick ${state(e).included ? "" : "out"}" style="--i:${i}"><h4>${esc(state(e).title)}${p.link === "추론" ? ` <em class="guess">추론</em>` : ""}</h4><p>${esc(p.changed)}</p>${p.todo ? `<p class="todo"><span>실행 과제</span>${esc(p.todo)}</p>` : ""}<div class="from"><small>출처</small><button data-id="${e.id}" title="근거 자료 보기">${esc(e.docs[0].media)} · ${dateOf(e)}</button></div></div>`).join("")}</div>` : `<p class="hint">최근 30일 내 해당 이슈 없음</p>`);
-  $("insight").innerHTML = sec(1, "산업 트렌드", "이번 주 핵심 흐름 · 직무와 무관하게 동일") + body + second;
+  $("insight").innerHTML = sec(1, "산업 트렌드", "핵심 흐름 · 직무와 무관하게 동일") + body + second;
   if ($("addRole")) $("addRole").onclick = () => $("roleBox").showModal();
   if ($("retry")) $("retry").onclick = () => setRole(role);
 }
@@ -329,7 +329,7 @@ function drawMaker() {
   const list = chosen(), ids = new Set(list.map(e => e.id)), tr = brief().trends.filter(t => t.event_ids.every(i => ids.has(i))), second = kind === "custom" ? logoSecond : opt.themes.find(t => t.id === theme).second;
   const art = `<img class="art" alt="" src="/api/art?main=${encodeURIComponent(c)}&second=${encodeURIComponent(second)}${format === "newsletter" ? "&wide=1" : ""}">`;
   $("mini").style.setProperty("--c", c); $("mini").classList.toggle("letter", format === "newsletter");
-  $("mini").innerHTML = format === "newsletter" ? `<div>${brand}</div>${art}<div class="b"><b>${esc(run.meta.industry)}<br>위클리 트렌드</b>${tr.slice(0, 2).map(t => `<p>${esc(trendOf(t).headline)}</p>`).join("")}</div>` : `<div>${brand}<b>${esc(run.meta.industry)}<br>위클리 트렌드</b><small>${role === NONE ? "산업 전반" : `${esc(role)} 관점`}<br>${run.meta.period.replace(/\d{4}-/g, "").replaceAll("-", ".")}</small></div>${art}`;
+  $("mini").innerHTML = format === "newsletter" ? `<div>${brand}</div>${art}<div class="b"><b>${esc(run.meta.industry)}<br><i class="tr">TREND REPORT</i></b>${tr.slice(0, 2).map(t => `<p>${esc(trendOf(t).headline)}</p>`).join("")}</div>` : `<div>${brand}<b>${esc(run.meta.industry)}<br><i class="tr">TREND REPORT</i></b><small>${role === NONE ? "산업 전반" : `${esc(role)} 관점`}<br>${run.meta.period.replace(/\d{4}-/g, "").replaceAll("-", ".")}</small></div>${art}`;
   const b = blocked(), seen = role === NONE ? 0 : tr.filter(t => lensOf(t).change || lensOf(t).action).length, picks = (ins()?.picks || []).filter(p => ids.has(p.event_id)).length;
   const count = [`산업 트렌드 ${tr.length}건`, role === NONE ? "" : `${esc(role)} 인사이트 ${seen}건`, picks ? `직무 이슈 ${picks}건` : "", `이슈 ${list.length}건`].filter(Boolean).join(" · ");
   $("lengthText").textContent = full ? "트렌드 + 선택 이슈별 상세 장" : "트렌드 중심 · 그 밖의 이슈는 한 장으로 요약";
@@ -338,7 +338,7 @@ function drawMaker() {
   $("make").disabled = !list.length || !!b || asking === role;
   $("make").textContent = `승인하고 ${{ppt: "PPT", newsletter: "뉴스레터", text: "텍스트"}[format]} 생성`;
   // 하단 바: 무엇에 관한 리포트인지(이름, 기간, 직무)와 결론 한 줄을 보여 주고, 형식을 바로 고른다
-  $("barTitle").textContent = `${run.meta.industry} 위클리 트렌드`;
+  $("barTitle").textContent = `${run.meta.industry} Trend Report`;
   $("barSub").textContent = [run.meta.period.replace(/\d{4}-/g, "").replaceAll("-", ".").replace(" ~ ", " ~ "), role === NONE ? "산업 전반" : role].join(" · ");
   $("barOne").textContent = tr.length ? (edits._summary ?? brief().summary) || trendOf(tr[0]).headline : "선택한 이슈 중심 리포트";
   document.querySelectorAll("#barFormats button").forEach(x => { x.classList.toggle("on", x.dataset.f === format); x.setAttribute("aria-pressed", x.dataset.f === format); });
@@ -395,7 +395,7 @@ $("copy").onclick = async () => { await navigator.clipboard.writeText(out.text);
 function present() {
   const list = chosen(), ids = new Set(list.map(e => e.id)), tr = brief().trends.filter(t => t.event_ids.every(i => ids.has(i))), used = new Set(tr.flatMap(t => [...t.event_ids, ...lensOf(t).job_ids])), own = role !== NONE;
   const view = (name, text, todo) => text || todo ? `<div class="do"><span>${esc(name)}</span><div>${esc(text || todo)}</div></div>` : "";
-  slides = [`<p class="k">${esc(run.meta.period)}${run.meta.mock ? " · 가상 데이터" : ""}</p><h2>${esc(run.meta.industry)}<br>위클리 트렌드</h2><p>${esc(edits._summary ?? brief().summary)}</p>`,
+  slides = [`<p class="k">${esc(run.meta.period)}${run.meta.mock ? " · 가상 데이터" : ""}</p><h2>${esc(run.meta.industry)}<br>Trend Report</h2><p>${esc(edits._summary ?? brief().summary)}</p>`,
     ...tr.map((raw, i) => { const t = trendOf(raw), l = lensOf(raw); return `<p class="k">트렌드 ${i + 1}</p><h2>${esc(t.headline)}</h2><p>${esc(t.now)}</p>${own ? view(`${role} 인사이트`, l.change, l.action) : ""}`; }),
     ...(ins()?.picks || []).filter(p => ids.has(p.event_id)).map(p => `<p class="k">${esc(role)} 이슈</p><h2>${esc(state(evs().find(e => e.id === p.event_id)).title)}</h2><p>${esc(p.changed)}</p>${view("실행 과제", p.todo)}`),
     ...list.filter(e => !used.has(e.id) && !(ins()?.picks || []).some(p => p.event_id === e.id)).map(e => { const s = state(e); return `<p class="k">${e.background ? `배경 자료 · ${dateOf(e)}` : dateOf(e)}${e.before ? ` · ${esc(e.before)} → ${esc(e.after)}` : ""}</p><h2>${esc(s.title)}</h2><p>${esc(s.facts[0] || "")}</p>`; })];

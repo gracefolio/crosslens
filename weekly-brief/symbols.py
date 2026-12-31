@@ -113,6 +113,25 @@ def wordmark(ink, accent, height=96):
     return out.getvalue(), image.width / image.height
 
 
+@lru_cache(maxsize=32)
+def label(text, color, height=96, weight=600, track=.14):
+    """자간을 넓힌 영문 대문자 그림(PNG)과 가로세로 비율. 리포트 표지의 'TREND REPORT'에 쓴다. 로고와 같은 글꼴이다."""
+    size = round(height * .78)
+    font = ImageFont.truetype(str(FONT), size)
+    font.set_variation_by_axes([weight])
+    gap, x, spots = size * track, 0, []
+    for ch in text:
+        spots.append((ch, x))
+        x += font.getlength(ch) + gap
+    image = Image.new("RGBA", (round(x - gap) + 4, height), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(image)
+    for ch, at in spots:
+        draw.text((at + 1, height * .82), ch, font=font, fill=color, anchor="ls")
+    out = io.BytesIO()
+    image.save(out, "PNG")
+    return out.getvalue(), image.width / image.height
+
+
 def save_icon(path):
     """브라우저 탭과 바탕화면 아이콘. 작은 크기일수록 선을 굵게 그린다. 실행: python symbols.py"""
     sizes = [(16, 3.4), (24, 3), (32, 2.8), (48, 2.6), (256, 2.4)]

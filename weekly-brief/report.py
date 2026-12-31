@@ -31,6 +31,7 @@ from config import NO_ROLE, OUTPUT, SERVICE_NAME
 LABEL = {"신규": "신규", "후속": "후속", "변화 없음": "변동 없음", "비교 불가": "비교 자료 없음"}
 LANE = {"job": "직무 자료", "press": "국내 언론", "world": "해외 뉴스", "report": "리포트·통계", "release": "보도자료"}
 TEXTS = ("headline", "now", "why", "next")  # 화면에서 고칠 수 있는 트렌드 문장
+TITLE_EN = "Trend Report"  # 리포트 이름. 기간(3일~30일)과 상관없이 같고, 기간은 날짜로 따로 보여 준다
 NOTICE = "산업 트렌드, 직무 인사이트, 실행 과제는 AI 분석 결과입니다. '검색 요약'은 원문 미대조 내용으로, 인용 전 원문 확인이 필요합니다."
 INK, TEXT, GRAY, LINE, WHITE = "#11151C", "#2F3640", "#69717D", "#DDE1E6", "#FFFFFF"
 
@@ -166,7 +167,7 @@ def gist(e):
 def to_text(result, role, meta, design):
     (week, old), (docs, no) = split(result), sources(result)
     refs = lambda e: f"출처 {', '.join(f'[{no[d['id']]}]' for d in e['docs'])} {basis(e)}"
-    lines = [f"{meta['industry']} 위클리 트렌드", f"{meta['period']} | {view(role)} | {flag(meta)}", f"비교 대상: {compared(meta)}", ""]
+    lines = [f"{meta['industry']} {TITLE_EN}", f"{meta['period']} | {view(role)} | {flag(meta)}", f"비교 대상: {compared(meta)}", ""]
     if result["summary"]:
         lines += ["[핵심 요약]", result["summary"], ""]
     if result["trends"]:
@@ -311,13 +312,15 @@ def to_newsletter(result, role, meta, d):
     brief = lambda events: "".join(f"<div style='margin-bottom:16px'>{p(escape(e['title']), 16, INK, bold=True)}{p(escape(gist(e)), 15)}{links(e)}</div>" for e in events)
     return (f"<!doctype html><html lang='ko'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width'>"
             f"<link rel='stylesheet' href='https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css'>"
-            f"<title>{escape(meta['industry'])} 위클리 트렌드</title></head><body style='margin:0;background:#fff'>"
+            f"<title>{escape(meta['industry'])} {TITLE_EN}</title></head><body style='margin:0;background:#fff'>"
             f"<table width='100%' cellpadding='0' cellspacing='0'><tr><td align='center'>"
             f"<table width='720' cellpadding='0' cellspacing='0' style='max-width:720px;width:100%;background:#fff;{font}'>"
             f"<tr><td style='{side}padding-top:28px;padding-bottom:24px'><table width='100%' cellpadding='0' cellspacing='0'><tr><td>{name}</td>"
             f"<td align='right' style='font-size:14px;color:{GRAY}'>{meta['period'].replace('-', '.')}</td></tr></table></td></tr>"
             f"<tr><td><img src='{data(art(d, 1440, 360))}' width='720' alt='' style='display:block;width:100%;height:auto'></td></tr>"
-            f"<tr><td style='{side}padding-top:36px;padding-bottom:6px'><h1 style='margin:0;font-size:40px;line-height:1.24;letter-spacing:-.035em;color:{INK}'>{escape(meta['industry'])}<br>위클리 트렌드</h1>"
+            f"<tr><td style='{side}padding-top:36px;padding-bottom:6px'><h1 style='margin:0;font-size:40px;line-height:1.24;letter-spacing:-.035em;color:{INK}'>{escape(meta['industry'])}</h1>"
+            f"<img src='{data(symbols.label(TITLE_EN.upper(), INK, 120)[0])}' alt='{TITLE_EN}' height='26' style='display:block;margin:14px 0 0'>"
+            f"<p style='margin:12px 0 0;font-size:19px;font-weight:600;color:{INK}'>{meta['period'].replace('-', '.').replace(' ~ ', ' – ')}</p>"
             f"<p style='margin:12px 0 0;font-size:16px;color:{GRAY}'>{escape(view(role))} · 트렌드 {len(result['trends'])}건 · 이슈 {len(included(result))}건</p></td></tr>"
             + one + section("산업 트렌드", trends) + section(f"{escape(role)} 이슈", picks) + section("그 밖의 이슈", brief(week)) + section("배경 자료", brief(old))
             + f"<tr><td style='{side}padding-top:24px;padding-bottom:30px;background:{d['deep']};font-size:13px;line-height:1.7;color:#fff'>"
@@ -494,7 +497,7 @@ TITLE, BODY, TABLE, NOTE, SOURCE = 28, 16, 13, 12, 11
 
 
 def to_pptx(result, role, meta, d):
-    """표지, 이번 주 트렌드, 트렌드 한 장씩, 함께 볼 직무 이슈, 그 밖의 이슈, 배경 자료, 실행 과제, 출처."""
+    """표지, 주요 트렌드, 트렌드 한 장씩, 함께 볼 직무 이슈, 그 밖의 이슈, 배경 자료, 실행 과제, 출처."""
     prs = Presentation()
     prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5)
     (week, old), (docs, no), period = split(result), sources(result), meta["period"].replace("-", ".")
@@ -508,7 +511,7 @@ def to_pptx(result, role, meta, d):
         if title:
             text(s, LEFT, .72, 9.6, .6, title, TITLE, INK, True)
             text(s, LEFT, 1.32, 9.6, .3, note, NOTE, GRAY)
-        text(s, LEFT, 7.03, 7.6, .25, f"{meta['industry']} 위클리 트렌드  |  {period}  |  자료: {flag(meta)}", 9, GRAY)
+        text(s, LEFT, 7.03, 7.6, .25, f"{meta['industry']} {TITLE_EN}  |  {period}  |  자료: {flag(meta)}", 9, GRAY)
         if d["logo"] or d["company"]:
             service(s, d, LEFT + WIDE - .5, 6.99, .2, 9, right=True)
         text(s, LEFT + WIDE - .5, 7.03, .5, .25, str(len(prs.slides)), 9, GRAY, align=PP_ALIGN.RIGHT)
@@ -541,9 +544,11 @@ def to_pptx(result, role, meta, d):
     cover.shapes.add_picture(io.BytesIO(art(d)), Inches(7.733), 0, Inches(5.6), Inches(7.5))
     mark(cover, d, LEFT, .75 if d["logo_light"] else .65, *((1.9, .42) if d["logo_light"] else (2.8, .75)))
     text(cover, LEFT, 2.3, 6.5, 2, meta["industry"], fit(meta["industry"], 6.5, 2, [66, 54, 42, 32]), INK, True, bottom=True)
-    text(cover, LEFT, 4.3, 6.5, .8, "위클리 트렌드", 32, INK)
+    word, ratio = symbols.label(TITLE_EN.upper(), INK, 160)
+    cover.shapes.add_picture(io.BytesIO(word), Inches(LEFT), Inches(4.42), Inches(.4 * ratio), Inches(.4))
+    text(cover, LEFT, 5.02, 6.5, .4, period.replace(" ~ ", " – "), 18, INK, True)
     rule(cover, LEFT, 5.8, 6.3)
-    about = [("직무", role, 1.75) if show else ("범위", "산업 전반", 1.75), ("기간", period, 2.15), ("자료", "가상 데이터" if meta["mock"] else "공개 자료", 1.1)]
+    about = [("직무", role, 1.75) if show else ("범위", "산업 전반", 1.75), ("자료", "가상 데이터" if meta["mock"] else "공개 자료", 1.1)]
     if d["logo"] and d["company"]:
         about.insert(0, ("회사", d["company"], 1.3))
     x = 0
@@ -554,9 +559,9 @@ def to_pptx(result, role, meta, d):
     if d["logo"] or d["company"]:
         service(cover, d, LEFT, 6.92, .24, 11)
 
-    # 2. 이번 주 트렌드: 한 줄 결론과 트렌드. 바쁜 사람은 이 장만 봐도 된다
+    # 2. 주요 트렌드: 한 줄 결론과 트렌드. 바쁜 사람은 이 장만 봐도 된다
     if trends:
-        s, top = page("이번 주 트렌드", f"출처 {len(docs)}건 종합  |  비교 대상: {compared(meta)}"), 1.78
+        s, top = page("주요 트렌드", f"출처 {len(docs)}건 종합  |  비교 대상: {compared(meta)}"), 1.78
         if result["summary"]:
             box(s, LEFT, top, WIDE, .86, d["pale"])
             text(s, LEFT + .28, top + .12, 3, .25, "핵심 요약", SOURCE, d["main"], True)

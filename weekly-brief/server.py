@@ -361,7 +361,7 @@ def export(req: ExportRequest):
         ext = "html"  # 크롬이나 엣지가 없으면 그림 대신 HTML로 준다
     report.save_baseline(result, stored["previous"], meta)
     raw = image or (data if isinstance(data, bytes) else data.encode("utf-8"))
-    return {"filename": f"{meta['industry']}_위클리트렌드_{re.sub(r"[^0-9A-Za-z가-힣]+", "_", role).strip("_")}_{date.today()}.{ext}",
+    return {"filename": f"{meta['industry']}_TrendReport_{re.sub(r"[^0-9A-Za-z가-힣]+", "_", role).strip("_")}_{date.today()}.{ext}",
             "file": base64.b64encode(raw).decode(), "text": None if isinstance(data, bytes) else data,
             "count": len(report.included(result))}
 

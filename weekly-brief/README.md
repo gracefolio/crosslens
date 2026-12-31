@@ -1,6 +1,6 @@
 # CrossLens
 
-산업을 고르면 이번 주 트렌드를 근거와 함께 정리하고, 직무를 고르면 그 직무의 인사이트와 실행 과제를 더해 리포트(PPT·뉴스레터·텍스트)로 만드는 주간 브리핑 Agent
+산업을 고르면 최신 트렌드를 근거와 함께 정리하고, 직무를 고르면 그 직무의 인사이트와 실행 과제를 더해 리포트(PPT·뉴스레터·텍스트)로 만드는 주간 브리핑 Agent
 
 - 사용해 보기: https://crosslens-ivory.vercel.app
 - 사용 방법: https://crosslens-ivory.vercel.app/guide
