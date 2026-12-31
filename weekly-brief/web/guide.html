@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko" data-look="night">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사용 방법</title><link rel="icon" href="/web/icon.ico">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;700&display=swap">
+<link rel="stylesheet" href="/web/style.css">
+<style>
+.g{max-width:1080px;margin:0 auto;padding:10px 0 60px}
+.g h1{font-size:clamp(32px,3.4vw,46px);letter-spacing:-.035em;margin:18px 0 8px}
+.g .lead{color:var(--sub);font-size:18px;margin:0 0 8px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.steps div,.box{padding:24px 26px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+.steps b{display:block;color:var(--hot);font-size:14px;font-weight:800;letter-spacing:.04em;margin-bottom:8px}
+.steps h4{font-size:19px;margin:0 0 6px}
+.steps p,.box p{margin:0;color:var(--ink2);font-size:16px}
+.g table{width:100%;border-collapse:collapse;font-size:16px}
+.g th,.g td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.g th{color:var(--sub);font-weight:600;font-size:14px}
+.g td:first-child{font-weight:700;white-space:nowrap}
+.g td i{font-style:normal;color:var(--hot);font-weight:800;margin-right:8px}
+.g ul{margin:0;padding-left:20px;color:var(--ink2)}.g li{margin:6px 0}
+.back{display:inline-block;margin-top:34px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/"><!--symbol--><span>Cross<b>Lens</b></span></a>
+  <div class="topright"><a class="ghost" href="/">Home</a></div>
+</header>
+<main><div class="g">
+  <h1>사용 방법</h1>
+  <p class="lead">산업별 주간 트렌드 정리 · 직무 선택 시 직무 인사이트 제공</p>
+
+  <div class="sec"><b>01</b><h3>이용 순서</h3><span>분석 1~2분</span></div>
+  <div class="steps">
+    <div><b>STEP 1</b><h4>산업·직무 선택</h4><p>산업 최대 3개 선택. 직무는 선택 사항. 기간 기본값은 최근 7일</p></div>
+    <div><b>STEP 2</b><h4>분석 시작</h4><p>국내 언론, 해외 뉴스, 리포트·통계, 보도자료 수집 후 같은 사건끼리 통합</p></div>
+    <div><b>STEP 3</b><h4>결과 확인</h4><p>산업 트렌드, 직무 이슈, 전체 자료 순으로 확인. 필요한 문장은 편집</p></div>
+    <div><b>STEP 4</b><h4>리포트 생성</h4><p>PPT, 뉴스레터, 텍스트 중 형식 선택. 생성 버튼이 담당자 승인 겸용</p></div>
+  </div>
+
+  <div class="sec"><b>02</b><h3>결과 화면 구성</h3><span>위에서 아래로 세 구역</span></div>
+  <table>
+    <tr><th>구역</th><th>내용</th><th>활용</th></tr>
+    <tr><td><i>01</i>산업 트렌드</td><td>핵심 요약 한 줄과 트렌드 최대 3개(현황, 배경, 전망). 직무와 무관하게 동일</td><td>주간 보고 본문</td></tr>
+    <tr><td><i>02</i>직무 이슈</td><td>선택한 직무의 업계 소식과 제도 변화 최대 3건(최근 30일). 트렌드 카드에는 직무 인사이트와 실행 과제 표시</td><td>부서별 후속 조치</td></tr>
+    <tr><td><i>03</i>전체 자료</td><td>수집한 모든 이슈와 출처. 선택한 항목만 리포트에 포함</td><td>근거 확인, 리포트 범위 조정</td></tr>
+  </table>
+
+  <div class="sec"><b>03</b><h3>표시 안내</h3><span>신뢰도 구분</span></div>
+  <table>
+    <tr><th>표시</th><th>의미</th></tr>
+    <tr><td>원문 대조</td><td>보도자료 원문과 문장을 대조해 확인한 내용</td></tr>
+    <tr><td>검색 요약</td><td>원문과 대조하지 않은 검색 결과 요약. 인용 전 원문 확인 필요</td></tr>
+    <tr><td>단일 출처</td><td>한 매체의 자료만 근거로 삼은 트렌드. 다른 자료와 함께 확인 권장</td></tr>
+    <tr><td>추론</td><td>자료에 직접 나오지 않아 AI가 한 단계 추론한 인사이트</td></tr>
+    <tr><td>해당 사항 없음</td><td>트렌드가 해당 직무와 직접 연결되지 않는 경우. 무리한 연결 배제</td></tr>
+    <tr><td>확인 필요</td><td>날짜 누락, 금액 불일치 등이 있는 이슈. 원문 확인 표시 후 리포트에 포함 가능</td></tr>
+    <tr><td>가상 데이터</td><td>체험용 가상 기사. 실제 기업·사건과 무관</td></tr>
+  </table>
+
+  <div class="sec"><b>04</b><h3>부가 기능</h3><span></span></div>
+  <table>
+    <tr><th>기능</th><th>위치</th><th>설명</th></tr>
+    <tr><td>Present</td><td>하단 바</td><td>선택한 트렌드와 이슈를 큰 화면으로 한 장씩 표시. 회의 중 파일 없이 공유할 때 사용(방향키로 이동)</td></tr>
+    <tr><td>편집</td><td>트렌드 카드, 전체 자료</td><td>트렌드 문장, 인사이트, 실행 과제, 이슈 제목 수정. 수정 내용은 리포트에 반영</td></tr>
+    <tr><td>근거 문장</td><td>트렌드 카드</td><td>트렌드의 근거가 된 원래 문장과 매체 확인</td></tr>
+    <tr><td>타임라인</td><td>전체 자료의 이슈 상세</td><td>이슈의 발생부터 현재까지 날짜순 경과</td></tr>
+    <tr><td>분석 이력</td><td>첫 화면</td><td>이전 분석 결과 다시 열기</td></tr>
+    <tr><td>회사 테마</td><td>리포트 생성 창</td><td>회사 로고의 대표 색을 추출해 PPT·뉴스레터에 적용</td></tr>
+    <tr><td>Night / Light / Paper</td><td>오른쪽 위</td><td>화면 테마 전환</td></tr>
+  </table>
+
+  <div class="sec"><b>05</b><h3>유의 사항</h3><span></span></div>
+  <div class="box"><ul>
+    <li>트렌드, 인사이트, 실행 과제는 AI 분석 결과. 보고 전 근거 자료 확인 필요</li>
+    <li>회사 정보에는 업종과 규모만 입력. 사내 정보와 개인정보 입력 금지</li>
+    <li>리포트는 내려받기만 가능. 외부 자동 발송 없음</li>
+    <li>언론사 기사 본문은 수집하지 않음. 검색 요약과 원문 링크만 제공</li>
+  </ul></div>
+  <a class="ghost back" href="/">분석 화면으로 이동</a>
+</div></main>
+<script>document.documentElement.dataset.look=["night","light","news"].includes(localStorage.look)?localStorage.look:"night"</script>
+</body></html>

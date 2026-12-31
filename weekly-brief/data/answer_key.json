@@ -1,0 +1,78 @@
+[
+  {
+    "id": "E1",
+    "articles": [
+      "A01",
+      "A02",
+      "A03"
+    ],
+    "change": "후속",
+    "prev": "P1",
+    "status": "확인됨"
+  },
+  {
+    "id": "E2",
+    "articles": [
+      "A04"
+    ],
+    "change": "변화 없음",
+    "prev": "P2",
+    "status": "확인됨"
+  },
+  {
+    "id": "E3",
+    "articles": [
+      "A05",
+      "A06"
+    ],
+    "change": "후속",
+    "prev": "P3",
+    "status": "확인됨"
+  },
+  {
+    "id": "E4",
+    "articles": [
+      "A07",
+      "A08"
+    ],
+    "change": "신규",
+    "prev": null,
+    "status": "확인됨"
+  },
+  {
+    "id": "E5",
+    "articles": [
+      "A09"
+    ],
+    "change": "신규",
+    "prev": null,
+    "status": "확인됨"
+  },
+  {
+    "id": "E6",
+    "articles": [
+      "A10"
+    ],
+    "change": "신규",
+    "prev": null,
+    "status": "확인 필요"
+  },
+  {
+    "id": "E7",
+    "articles": [
+      "A11"
+    ],
+    "change": "신규",
+    "prev": null,
+    "status": "확인 필요"
+  },
+  {
+    "id": "E8",
+    "articles": [
+      "A12"
+    ],
+    "change": "신규",
+    "prev": null,
+    "status": "확인됨"
+  }
+]

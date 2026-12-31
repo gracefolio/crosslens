@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko" data-look="night">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title><link rel="icon" href="/web/icon.ico">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;700&display=swap">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i data-lane="release"></i><i data-lane="press"></i><i data-lane="world"></i><i data-lane="report"></i></div>
+<canvas id="stream" aria-hidden="true"></canvas>
+<header class="top">
+  <a class="logo" href="/"><!--symbol--><span id="brand"></span></a>
+  <div class="topright"><a class="ghost" href="/guide">Guide</a><div class="seg looks" id="looks" role="group" aria-label="화면 테마"><button data-theme="night">Night</button><button data-theme="light">Light</button><button data-theme="news">Paper</button></div></div>
+  <div class="edition"><span id="today"></span><span>Weekly Industry Brief</span><span id="issue"></span></div>
+</header>
+<main>
+  <section class="ask">
+    <div class="hero" id="hero"><div>
+      <h1><em id="heroTopic"></em> 최신 트렌드,<br><em id="heroWho"></em> 인사이트로 한눈에</h1>
+      <p class="lead">국내외 뉴스와 자료를 비교 분석해 리포트로 정리합니다.</p>
+    </div></div>
+    <div class="composer glass">
+      <button class="pick" id="openIndustry"><small>산업</small><b id="industryNames"></b></button>
+      <button class="pick" id="openRole"><small>직무 (선택)</small><b id="roleName"></b></button>
+      <label class="pick short"><small>기간</small><select id="days"><option value="3">최근 3일</option><option value="7" selected>최근 7일</option><option value="14">최근 14일</option><option value="30">최근 30일</option></select></label>
+      <label class="pick wide2"><small>회사 정보 (선택)</small><input id="company" maxlength="200" placeholder="예: 매장 40개를 운영하는 분식 프랜차이즈"></label>
+      <button class="go" id="go">분석 시작</button>
+    </div>
+    <div class="reach"><div class="seg" id="reach" role="group" aria-label="찾는 범위"><button data-w="1">통합 검색</button><button data-w="">보도자료</button></div><span id="reachText"></span></div>
+    <details class="more"><summary>상세 조건</summary><div class="fields">
+      <label>우선 키워드<input id="focus" placeholder="예: AI, 투자"></label>
+      <label>제외 키워드<input id="exclude" placeholder="예: 수상, 이벤트"></label>
+      <label>비교 기준<select id="baseline"></select></label></div></details>
+    <p class="hint">회사 정보는 업종과 규모만 적어 주세요. AI 분석에 전송되므로 사내 정보나 개인정보는 넣지 마세요.</p>
+    <p class="quick"><button class="link" id="demo">가상 데이터 체험</button><button class="link" id="openHistory" hidden>분석 이력</button></p>
+  </section>
+
+  <section class="progress" id="progress" hidden aria-live="polite"><p id="stepText"></p><ol id="steps"></ol><div class="lanes" id="lanes"></div></section>
+  <section class="alert" id="alert" hidden role="alert"></section>
+
+  <section id="work" hidden>
+    <div class="summary"><div><h2 id="headline"></h2><p id="subline"></p></div></div>
+    <div class="stats" id="stats"></div>
+    <nav class="jump" id="jump" aria-label="구역 이동"></nav>
+    <div class="insight" id="insight"></div>
+    <div class="lhead" id="lhead"></div>
+    <div class="filters" id="filters"></div>
+    <div class="board">
+      <div class="list" id="list"></div>
+      <article class="detail glass" id="detail"></article>
+    </div>
+  </section>
+  <div class="makebar" id="makebar" hidden><div class="mk">
+    <div class="ti"><b id="barTitle"></b><small id="barSub"></small></div><i class="dv"></i>
+    <div class="mid"><span class="lb">핵심 요약</span><div class="one" id="barOne"></div></div>
+    <div class="bfm" id="barFormats" role="group" aria-label="형식"><button data-f="ppt">PPT</button><button data-f="newsletter">뉴스레터</button><button data-f="text">텍스트</button></div>
+    <button class="ghost" id="present" title="선택한 내용을 큰 화면으로 넘겨 보기"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M10.3 7.9v4.2l3.7-2.1z" fill="currentColor" stroke="none"/><path d="M8.5 20h7M12 16v4"/></svg>Present</button><button class="go" id="openMaker"></button></div></div>
+</main>
+
+<dialog id="makerBox" class="maker"><div class="dhead"><h3>리포트 생성</h3><button class="x" data-close>닫기</button></div>
+  <div class="mgrid"><div>
+    <div class="seg" id="formats" role="group" aria-label="형식"><button data-f="ppt">PPT</button><button data-f="newsletter">뉴스레터</button><button data-f="text">텍스트</button></div>
+    <div id="lengthBox"><h4>구성</h4><div class="seg" id="lengths"><button data-l="">요약형</button><button data-l="1">상세형</button></div><p class="hint" id="lengthText"></p></div>
+    <div id="designBox"><h4>디자인</h4>
+      <div class="seg" id="kinds"><button data-k="theme">기본 테마</button><button data-k="custom">회사 테마</button></div>
+      <div class="themes" id="themes"></div>
+      <div id="custom" hidden>
+        <label class="drop" id="drop"><input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" aria-label="회사 로고 올리기"><span id="dropText">로고 파일 선택<br><small>PNG, JPG, WebP · 끌어 놓기 가능</small></span><img id="logoImg" alt="올린 로고" hidden></label>
+        <div class="themes" id="logoColors"></div>
+        <div class="fields two"><label>회사 이름<input id="brandName" maxlength="40"></label><label>대표 색<input type="color" id="color" value="#2E3238"></label></div>
+      </div>
+    </div></div>
+    <div><div class="mini" id="mini"></div><div class="inside" id="inside"></div></div></div>
+  <p class="block" id="block" hidden></p>
+  <button class="go full" id="make"></button>
+  <p class="hint">생성 시 현재 내용이 승인본으로 저장되며, 다음 분석의 비교 기준으로 사용됩니다. 외부 발송 없음</p></dialog>
+<dialog id="trendBox"><div class="dhead"><h3>트렌드 편집</h3><button class="x" data-close>닫기</button></div><div class="edit" id="trendFields"></div><button class="go full" id="trendSave">저장</button></dialog>
+<dialog id="historyBox"><div class="dhead"><h3>분석 이력</h3><button class="x" data-close>닫기</button></div><div class="runs" id="runs"></div></dialog>
+
+<dialog id="industryBox"><form method="dialog">
+  <div class="dhead"><h3>산업 선택 <small id="pickCount"></small></h3><button class="x">닫기</button></div>
+  <input id="search" type="search" placeholder="산업 검색 (예: 제약, 외식, 게임)" autocomplete="off">
+  <div class="chosen" id="chosen"></div>
+  <div class="groups" id="groups"></div><button class="go full">선택 완료</button></form></dialog>
+<dialog id="roleBox"><div class="dhead"><h3>직무 선택</h3><button class="x" data-close>닫기</button></div>
+  <p class="hint">직무 선택 시 트렌드별 직무 인사이트와 직무 이슈를 제공합니다. 분류 기준: 국가직무능력표준(NCS)</p>
+  <div class="groups" id="roles"></div>
+  <form class="own" id="ownRole"><input id="ownRoleText" maxlength="30" placeholder="직접 입력 (예: 매장 운영)"><button class="go">적용</button></form></dialog>
+<dialog id="output"><div class="dhead"><h3 id="outTitle"></h3><button class="x" data-close>닫기</button></div>
+  <div id="outBody"></div><div class="row"><button class="go" id="download">내려받기</button><button class="ghost" id="copy">복사</button></div></dialog>
+<dialog id="stage" aria-label="프레젠테이션"><div id="slide"></div><div class="nav"><button class="ghost" id="prev">이전</button><span id="pageNo"></span><button class="ghost" id="next">다음</button><button class="ghost" data-close>종료</button></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script>document.documentElement.dataset.look=["night","light","news"].includes(localStorage.look)?localStorage.look:"night"</script><script src="/web/stream.js"></script><script src="/web/app.js"></script>
+</body></html>
